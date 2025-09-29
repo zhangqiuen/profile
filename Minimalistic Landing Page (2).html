@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leo Zoeng</title>
+  <meta name="description" content="Playing my cards and rolling the dice." />
+
+  <style>
+    :root{
+      --bg:#000;
+      --fg:#e6e6e6;
+      --muted:#9a9a9a;
+      --accent:#ffd95a;
+      --accent-soft:#ffea9e;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--fg);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      display:grid; place-items:center;
+    }
+    main{ width:min(92vw,900px); padding:2rem; text-align:center; }
+
+    h1{
+      margin:0;
+      font-weight:700;
+      letter-spacing:.02em;
+      font-size:clamp(40px,8vw,100px);
+      line-height:1.05;
+      background: linear-gradient(180deg, var(--fg), #555);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      color:transparent;
+      animation: fadeTitle 4s ease forwards;
+    }
+    @keyframes fadeTitle {
+      0% { opacity: 0; transform: translateY(10px); }
+      50% { opacity: .5; }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .tagline{ margin:.9rem 0 2rem; font-size:clamp(16px,2.6vw,22px); color:var(--muted); animation:fadeIn 1.5s ease 0.4s forwards; opacity:0; }
+    @keyframes fadeIn{ to{ opacity:1; transform:none; } }
+
+    .socials{ display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; opacity:0; animation:fadeIn 1.5s ease 0.8s forwards; }
+    .socials a{
+      display:inline-flex; align-items:center; justify-content:center; position:relative;
+      text-decoration:none; color:var(--fg); font-size:clamp(14px,2.2vw,18px);
+      letter-spacing:.02em; transition:color .3s ease, background-color .4s ease;
+      width:140px; height:40px; border-radius:999px; background: transparent;
+    }
+    .socials a::after{ display:none; }
+    .socials a:hover, .socials a:focus-visible{ color:var(--accent); outline:none; background: rgba(255,217,90,0.08); }
+
+    footer{ margin-top:2rem; font-size:.9rem; color:#7a7a7a; opacity:0; animation:fadeIn 1.5s ease 1.2s forwards; }
+
+    @media (prefers-reduced-motion: reduce){
+      h1, .tagline, .socials, footer{ animation:none; opacity:1; transform:none; }
+    }
+
+    .trace{ position:absolute; inset:-4px; width:calc(100% + 8px); height:calc(100% + 8px); pointer-events:none; }
+    .trace rect{ stroke: url(#gold-grad); stroke-width:2; fill:none; pathLength:100; stroke-dasharray:25 75; stroke-dashoffset:100; opacity:0; filter:none; rx:20; }
+    .socials a.active .trace rect{ animation: river 2.8s cubic-bezier(.22,.61,.26,.99) forwards; }
+
+    @keyframes river{
+      0%{ stroke-dashoffset:100; opacity:0; filter:none; }
+      10%{ opacity:.9; }
+      80%{ stroke-dashoffset:0; opacity:.35; filter:none; }
+      100%{ stroke-dashoffset:0; stroke-dasharray:100 0; opacity:1; }
+    }
+
+    .auto-run .socials a .trace rect{ animation: river 4.8s cubic-bezier(.22,.61,.26,.99) 2s forwards, shimmer 1.4s ease 7s forwards; }
+
+    @keyframes shimmer{
+      0%{ filter: drop-shadow(0 0 0 var(--accent)) drop-shadow(0 0 0 var(--accent-soft)); }
+      50%{ filter: drop-shadow(0 0 6px var(--accent-soft)) drop-shadow(0 0 18px var(--accent)); }
+      100%{ filter: drop-shadow(0 0 2px var(--accent-soft)); }
+    }
+  </style>
+</head>
+<body>
+  <main role="main">
+    <h1>Leo Zoeng</h1>
+    <p class="tagline">Playing my cards and rolling the dice.</p>
+
+    <nav class="socials" aria-label="Social links">
+      <a href="https://www.instagram.com/leozoeng/" target="_blank" rel="noopener">
+        <span class="label">Instagram</span>
+        <svg class="trace" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="gold-grad" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffea9e"/>
+              <stop offset="50%" stop-color="#ffd95a"/>
+              <stop offset="100%" stop-color="#ffea9e"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="136" height="36" rx="20"></rect>
+        </svg>
+      </a>
+      <a href="https://x.com/leozoeng" target="_blank" rel="noopener">
+        <span class="label">X</span>
+        <svg class="trace" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="2" y="2" width="136" height="36" rx="20" stroke="url(#gold-grad)" stroke-width="2" fill="none" pathLength="100"></rect>
+        </svg>
+      </a>
+      <a href="https://www.youtube.com/@leozoeng" target="_blank" rel="noopener">
+        <span class="label">YouTube</span>
+        <svg class="trace" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="2" y="2" width="136" height="36" rx="20" stroke="url(#gold-grad)" stroke-width="2" fill="none" pathLength="100"></rect>
+        </svg>
+      </a>
+    </nav>
+
+    <footer>© <span id="year"></span> Leo Zoeng</footer>
+  </main>
+
+  <script>
+    (function(){
+      document.getElementById('year').textContent = new Date().getFullYear();
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(!reduce){ setTimeout(function(){ document.body.classList.add('auto-run'); }, 2000); }
+
+      // Click-to-animate per button with cooldown reset
+      var COOLDOWN = 2800; // ms
+      var links = Array.from(document.querySelectorAll('.socials a'));
+      function reset(link){
+        var r = link.querySelector('.trace rect');
+        if(!r) return;
+        r.style.animation = 'none';
+        void r.offsetWidth;
+        r.style.animation = '';
+        r.style.opacity = 0;
+        r.style.filter = 'none';
+        r.style.strokeDasharray = '25 75';
+        r.style.strokeDashoffset = 100;
+      }
+      function activate(link){
+        links.forEach(function(el){ if(el!==link){ el.classList.remove('active'); reset(el); }});
+        reset(link);
+        link.classList.add('active');
+        setTimeout(function(){ link.classList.remove('active'); reset(link); }, COOLDOWN);
+      }
+      links.forEach(function(a){ a.addEventListener('click', function(){ activate(a); }); });
+    })();
+  </script>
+</body>
+</html>
